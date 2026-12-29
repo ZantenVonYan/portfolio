@@ -39,6 +39,8 @@ const selectedImpact = [
   },
 ];
 
+const featuredWork = projects.filter((project) => !project.earlier);
+
 const ctaStyle = { fontSize: "13px", letterSpacing: "0.16em" } as const;
 
 const primaryCta =
@@ -173,11 +175,18 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects
-            .filter((project) => !project.earlier)
-            .map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={i} />
-            ))}
+          {featuredWork.map((project, i) => (
+            <div
+              key={project.id}
+              className={
+                featuredWork.length % 2 === 1 && i === featuredWork.length - 1
+                  ? "grid md:col-span-2"
+                  : "grid"
+              }
+            >
+              <ProjectCard project={project} index={i} />
+            </div>
+          ))}
         </div>
 
         <article

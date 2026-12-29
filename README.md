@@ -11,7 +11,7 @@ Personal portfolio for Ana Mangotić Rajković (Lead UX/UI Designer), ported fro
 ## Routes
 
 - `/` — home (hero, featured projects, leadership, earlier work, about, contact)
-- `/project/[slug]` — case studies (`supply-proof`, `foodlink-pro`, `dentai-assist`, `ux-practice-framework`)
+- `/project/[slug]` — case studies (`supply-proof`, `foodlink-pro`, `dentai-assist`, `ux-practice-framework`, `artificer-tools`, `demurrage-dash`, `stepup-insurance`)
 
 ## Run locally
 

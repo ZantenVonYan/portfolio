@@ -710,7 +710,221 @@ export const projects: Project[] = [
     showResearchProtocol: true,
   },
   {
-    id: "06",
+    id: "05",
+    slug: "artificer-tools",
+    title: "Artificer Tools",
+    type: "Personal design system",
+    domain: "Campaign tracking for Dungeons & Dragons players and Dungeon Masters",
+    tags: ["Design Systems", "Tokens", "Theming", "Accessibility"],
+    year: "2026",
+    previewUrl: "/screenshots/case-studies/artificer/04-dashboard-dark.png",
+    previewAlt: "Artificer Tools campaign dashboard in dark mode, built from the component library",
+    challenge:
+      "Artificer Tools is a personal design system project I have been working on since the beginning of 2026. It supports a fantasy-themed product for tracking tabletop campaigns: characters, NPCs, monsters, spells, sessions, and a world-building wiki. Its first system had two token tiers and screens drawn one at a time, so the light and dark versions of the same dashboard had drifted into two different designs.",
+    challengePoints: [
+      "The light and dark dashboards were separate mocks with different navigation, metrics, and content.",
+      "Tokens had two tiers, about 585 primitive values and 65 semantic tokens, with no component layer.",
+      "The semantic tokens in the legacy inventory were all colours, so spacing, radius, and type had no role-based names.",
+    ],
+    contribution:
+      "I rebuilt the system on my own, from the token structure to the screens. I reorganised the variables into primitive, semantic, and component tiers, built the component library with its states, wrote the usage and accessibility rules, and rebuilt the product screens from component instances to test the system in use. The legacy screens and the pre-migration token docs stay in the file for comparison.",
+    contributionPoints: [
+      "Reduced the primitive layer to 344 raw values, each named by category, scale, and step.",
+      "Added semantic scale tokens beside semantic colour, so spacing binds by role: inset for padding, stack for vertical gaps, inline for horizontal gaps.",
+      "Added 1,005 component tokens across 59 components, so one component can change without touching another.",
+      "Made Light and Dark modes of the semantic colour collection, so every tier above inherits the theme.",
+      "Wrote the accessibility rules into the documentation: 4.5:1 for text, 3:1 for borders, icons, and the focus ring, 24px minimum controls, and status never shown by colour alone.",
+      "Rebuilt the campaign dashboard, character sheet, world-builder wiki, bestiary, and session journal from the library, plus the dashboard in dark mode.",
+    ],
+    hideSecondaryCaseImage: true,
+    visualSections: [
+      {
+        eyebrow: "FROM LEGACY TO SYSTEM",
+        title: "One dashboard, drawn twice",
+        intro:
+          "The legacy file kept a light and a dark version of the campaign dashboard. Comparing them showed the problem the rebuild had to solve: the theme was a second drawing, not a mode.",
+        beats: [
+          {
+            step: "01",
+            title: "Before: light and dark did not match",
+            body: "These two screens were meant to be the same dashboard. Because each theme was drawn by hand, they drifted apart: different navigation, different campaigns, and only one metric in common. Switching theme would have changed the product, not just its colours.",
+            layout: "comparison-pair",
+            figures: [
+              {
+                src: "/screenshots/case-studies/artificer/01-legacy-dashboard-light.png",
+                alt: "Legacy Artificer Tools dashboard in light mode with a dark sidebar, four metric cards, three campaign cards, and recent activity",
+                label: "BEFORE · LEGACY LIGHT",
+                caption: "Metrics: active campaigns, total NPCs, upcoming sessions, party members.",
+                contain: true,
+              },
+              {
+                src: "/screenshots/case-studies/artificer/02-legacy-dashboard-dark.png",
+                alt: "Legacy Artificer Tools dashboard in dark mode with different navigation, different metrics, and a magic item forge panel",
+                label: "BEFORE · LEGACY DARK",
+                caption: "Metrics: active campaigns, total game time, magic blueprints, Aether Core.",
+                contain: true,
+              },
+            ],
+          },
+          {
+            step: "02",
+            title: "After: one screen, two modes",
+            body: "The rebuilt dashboard is assembled from component instances. The dark version is the same screen with the semantic colour collection set to Dark, so the layout and content are identical and only the colours change.",
+            layout: "comparison-pair",
+            figures: [
+              {
+                src: "/screenshots/case-studies/artificer/03-dashboard-light.png",
+                alt: "Rebuilt Artificer Tools dashboard in light mode with sidebar, breadcrumbs, tabs, metric cards, campaign cards, a session timeline, and the next session",
+                label: "AFTER · REBUILT LIGHT",
+                contain: true,
+              },
+              {
+                src: "/screenshots/case-studies/artificer/04-dashboard-dark.png",
+                alt: "The same rebuilt Artificer Tools dashboard in dark mode, with identical structure and content",
+                label: "AFTER · REBUILT DARK",
+                contain: true,
+              },
+            ],
+          },
+          {
+            step: "03",
+            title: "Three tiers, references point down",
+            body: "Components bind component tokens, component tokens alias semantic tokens, and semantic tokens alias primitives. A tier never skips up or sideways, so changing one primitive updates everything above it. The file holds 344 primitives, 167 semantic tokens (79 for colour, 88 for scale), and 1,005 component tokens.",
+            layout: "states-stack",
+            figures: [
+              {
+                src: "/screenshots/case-studies/artificer/06-reference-chain.png",
+                alt: "Reference chain for the primary button background, resolving to brand brown in light mode and copper 500 in dark mode",
+                label: "REFERENCE CHAIN",
+                caption: "The primary button background resolves to a different primitive in each mode without the component changing.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        eyebrow: "INSIDE THE SYSTEM",
+        title: "Rules, components, and screens",
+        intro:
+          "The library is documented where it is used: usage and accessibility rules up front, every component state defined, and product screens built from component instances.",
+        beats: [
+          {
+            step: "01",
+            title: "Written rules",
+            body: "The documentation page sets the contrast and target-size minimums, the rule that status is never colour alone, and how type and line height are applied.",
+            layout: "overview",
+            figures: [
+              {
+                src: "/screenshots/case-studies/artificer/08-documentation.png",
+                alt: "Artificer Tools documentation covering accessibility minimums and type usage",
+                label: "DOCUMENTATION · ACCESSIBILITY AND TYPE",
+                contain: true,
+              },
+            ],
+          },
+          {
+            step: "02",
+            title: "Every state defined",
+            body: "The button set covers eight variants in three sizes, each with default, hovered, pressed, focused, disabled, and loading states. The checkbox covers unchecked, checked, and indeterminate values, and adds an invalid state.",
+            layout: "states-stack",
+            figures: [
+              {
+                src: "/screenshots/case-studies/artificer/09-button-states.png",
+                alt: "Primary and secondary buttons in small, medium, and large sizes across default, hovered, pressed, focused, disabled, and loading states",
+                label: "BUTTON · PRIMARY AND SECONDARY",
+                caption: "Columns, left to right: default, hovered, pressed, focused, disabled, loading.",
+              },
+              {
+                src: "/screenshots/case-studies/artificer/07-checkbox-states.png",
+                alt: "Checkbox in unchecked, checked, and indeterminate values across default, hovered, focused, disabled, and invalid states",
+                label: "CHECKBOX",
+                caption: "Columns, left to right: default, hovered, focused, disabled, invalid.",
+              },
+            ],
+          },
+          {
+            step: "03",
+            title: "Domain cards",
+            body: "One card structure carries eleven domain types, from campaigns and monsters to spells and wiki articles. Each keeps the same title, status, tags, and actions.",
+            layout: "states-grid",
+            figures: [
+              {
+                src: "/screenshots/case-studies/artificer/10a-card-campaign.png",
+                alt: "Campaign card with title, players, active status, description, tags, and an Open campaign action",
+                label: "CAMPAIGN",
+              },
+              {
+                src: "/screenshots/case-studies/artificer/10b-card-monster.png",
+                alt: "Monster card for a Clockwork Beholder with a hostile status, tags, and an Open statblock action",
+                label: "MONSTER",
+              },
+              {
+                src: "/screenshots/case-studies/artificer/10c-card-spell.png",
+                alt: "Spell card for Fireball with an Evocation badge, class tags, and an Open spell action",
+                label: "SPELL",
+              },
+            ],
+          },
+          {
+            step: "04",
+            title: "Screens from the library",
+            body: "The character sheet is built from library instances: metric cards, checkboxes, magic item cards, and a text area with a character count.",
+            layout: "overview",
+            figures: [
+              {
+                src: "/screenshots/case-studies/artificer/11-character-sheet.png",
+                alt: "Artificer Tools character sheet with ability scores, saving throws, skill proficiencies, equipment cards, and session notes",
+                label: "CHARACTER SHEET",
+                contain: true,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    keyDecisions: [
+      "References only point down: components bind Tier 3, Tier 3 aliases Tier 2, and Tier 2 aliases Tier 1.",
+      "Theme lives in one place: Light and Dark are modes of semantic colour, never swapped tokens.",
+      "Brand and illustration art are the only things allowed to bind primitives directly.",
+      "Status is never colour alone: success, warning, and danger always come with a label or an icon.",
+    ],
+    metrics: [
+      {
+        value: "59",
+        label: "Components",
+        description: "Each with its own tokens, across actions, inputs, selection, cards, tables, navigation, dialogs, feedback, and layout.",
+      },
+      {
+        value: "1,005",
+        label: "Component tokens",
+        description: "Tier 3, aliasing the semantic layer.",
+      },
+      {
+        value: "3",
+        label: "Token tiers",
+        description: "Primitive, semantic, and component.",
+      },
+      {
+        value: "2",
+        label: "Colour modes",
+        description: "Light and Dark, set on the semantic colour collection.",
+      },
+    ],
+    outcome:
+      "Version 1.0, July 2026: a documented system with three token tiers, 59 components, patterns, light and dark app-shell templates, and example screens built from the library. It is a personal project, so there is no release or usage data behind it.",
+    leadershipLens:
+      "Shows systems thinking down to the token level: a structure with explicit rules about what may reference what, written down so another designer or a developer can follow it without asking. It is the same consistency work I push for in product teams, carried through on my own.",
+    caseStudyImages: [
+      {
+        src: "/screenshots/case-studies/artificer/04-dashboard-dark.png",
+        alt: "Artificer Tools campaign dashboard in dark mode, built from the component library",
+        caption: "Campaign dashboard rebuilt from the component library, shown in dark mode",
+        contain: true,
+      },
+    ],
+  },
+  {
+    id: "07",
     slug: "demurrage-dash",
     title: "Demurrage Dash",
     type: "Solo UI/UX design",
@@ -800,7 +1014,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "07",
+    id: "08",
     slug: "stepup-insurance",
     title: "StepUP Insurance",
     type: "Solo UI/UX design",
@@ -908,7 +1122,7 @@ export const projects: Project[] = [
 export const earlierWork = projects.filter((project) => project.earlier);
 
 export const productCatalogHighlight = {
-  id: "05",
+  id: "06",
   title: "Product Catalog",
   type: "End-to-end product design",
   year: "2026",
