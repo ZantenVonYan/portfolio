@@ -84,7 +84,7 @@ export default function HomePage() {
       <Nav />
 
       <main id="main">
-      <header className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-56 sm:pt-20 pb-24 overflow-hidden">
+      <header className="home-hero relative min-h-screen flex flex-col items-center justify-center px-6 pb-24 overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
           style={{
@@ -364,7 +364,7 @@ export default function HomePage() {
           <p className="text-center mt-12">
             <Link
               href="/project/ux-practice-framework"
-              className="link-nudge inline-flex items-center gap-2 font-display text-[#c9a84c] hover:text-[#e8c97a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c97a]"
+              className="link-nudge inline-flex max-w-full flex-wrap items-center justify-center gap-2 text-center font-display text-[#c9a84c] hover:text-[#e8c97a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c97a]"
               style={{ fontSize: "13px", letterSpacing: "0.14em" }}
             >
               VIEW THE UX PRACTICE FRAMEWORK CASE STUDY

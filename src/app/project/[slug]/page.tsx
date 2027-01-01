@@ -69,7 +69,7 @@ export default async function CaseStudyPage({
       <Nav />
 
       <main id="main">
-      <header className="pt-52 sm:pt-40 pb-16 px-6 sm:px-12">
+      <header className="case-header pb-16 px-6 sm:px-12">
         <div className="max-w-4xl mx-auto">
           <p
             className="font-display text-[#c9a84c] tracking-widest mb-4"
@@ -534,16 +534,16 @@ export default async function CaseStudyPage({
         className="border-t border-[#3a3020] py-16 px-6 sm:px-12"
         style={{ background: "#12100d" }}
       >
-        <div className="max-w-4xl mx-auto flex items-center justify-between gap-6">
+        <div className="max-w-4xl mx-auto flex flex-col items-stretch gap-6 sm:flex-row sm:items-center sm:justify-between">
           {prev ? (
             <Link
               href={`/project/${prev.slug}`}
-              className="group flex items-center gap-3 hover:opacity-80 transition-opacity"
+              className="group flex min-w-0 items-center gap-3 hover:opacity-80 transition-opacity"
             >
-              <span className="font-display text-[#c9a84c]" style={{ fontSize: "18px" }}>
+              <span className="font-display text-[#c9a84c] shrink-0" style={{ fontSize: "18px" }}>
                 ←
               </span>
-              <div>
+              <div className="min-w-0">
                 <p
                   className="font-display text-[#8a7a65]"
                   style={{ fontSize: "13px", letterSpacing: "0.14em" }}
@@ -551,7 +551,7 @@ export default async function CaseStudyPage({
                   PREVIOUS
                 </p>
                 <p
-                  className="font-display text-[#e8dcc8] font-semibold"
+                  className="font-display text-[#e8dcc8] font-semibold break-words"
                   style={{ fontSize: "14px" }}
                 >
                   {prev.title}
@@ -559,11 +559,11 @@ export default async function CaseStudyPage({
               </div>
             </Link>
           ) : (
-            <div />
+            <div className="hidden sm:block" />
           )}
 
           <WorkHashLink
-            className="font-display text-[#d4c4a8] border border-[#867e72] px-5 py-2 hover:text-[#c9a84c] hover:border-[#c9a84c] transition-all duration-300"
+            className="font-display text-[#d4c4a8] border border-[#867e72] px-5 py-2 self-center hover:text-[#c9a84c] hover:border-[#c9a84c] transition-all duration-300"
             style={{ fontSize: "13px", letterSpacing: "0.14em" }}
           >
             ALL PROJECTS
@@ -572,9 +572,9 @@ export default async function CaseStudyPage({
           {next ? (
             <Link
               href={`/project/${next.slug}`}
-              className="group flex items-center gap-3 text-right hover:opacity-80 transition-opacity"
+              className="group flex min-w-0 items-center justify-end gap-3 text-right hover:opacity-80 transition-opacity"
             >
-              <div>
+              <div className="min-w-0">
                 <p
                   className="font-display text-[#8a7a65]"
                   style={{ fontSize: "13px", letterSpacing: "0.14em" }}
@@ -582,18 +582,18 @@ export default async function CaseStudyPage({
                   NEXT
                 </p>
                 <p
-                  className="font-display text-[#e8dcc8] font-semibold"
+                  className="font-display text-[#e8dcc8] font-semibold break-words"
                   style={{ fontSize: "14px" }}
                 >
                   {next.title}
                 </p>
               </div>
-              <span className="font-display text-[#c9a84c]" style={{ fontSize: "18px" }}>
+              <span className="font-display text-[#c9a84c] shrink-0" style={{ fontSize: "18px" }}>
                 →
               </span>
             </Link>
           ) : (
-            <div />
+            <div className="hidden sm:block" />
           )}
         </div>
       </div>

@@ -65,7 +65,7 @@ export default function CaseStudyPhotoSet({
             {label}
           </p>
         ) : null}
-        <div className="grid grid-cols-4 gap-px bg-[#3a3020]">
+        <div className="grid grid-cols-2 gap-px bg-[#3a3020] sm:grid-cols-4">
           {photos.map((photo, index) => (
             <button
               key={photo.src}

@@ -79,6 +79,8 @@
    scroll restoration so case-study links appear to land on a broken page. */
 html {
   scroll-behavior: auto;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Clears the fixed nav. --nav-offset is set from the nav's real height. */
@@ -86,10 +88,36 @@ html {
   scroll-margin-top: var(--nav-offset, 5.5rem);
 }
 
+.case-header {
+  padding-top: calc(var(--nav-offset, 8.5rem) + 1.5rem);
+}
+
+.home-hero {
+  padding-top: calc(var(--nav-offset, 8.5rem) + 1.5rem);
+}
+
+@media (min-width: 640px) {
+  .case-header {
+    padding-top: 10rem;
+  }
+
+  .home-hero {
+    padding-top: 5rem;
+  }
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
 }
 
 ::-webkit-scrollbar {

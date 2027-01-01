@@ -103,9 +103,9 @@ export default function Nav() {
       </a>
       <nav
         aria-label="Primary"
-        className="fixed top-0 left-0 right-0 z-50 border-b border-[#3a302060] bg-[#0a0907cc] backdrop-blur-sm"
+        className="fixed top-0 left-0 right-0 z-50 max-w-full border-b border-[#3a302060] bg-[#0a0907cc] backdrop-blur-sm"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-2">
+        <div className="max-w-6xl mx-auto w-full min-w-0 px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-2">
           <Link
             href="/"
             onClick={(event) => {
@@ -121,7 +121,7 @@ export default function Nav() {
           >
             Home
           </Link>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-6 md:gap-x-8">
+          <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:w-auto sm:gap-x-6 md:gap-x-8">
             {SECTIONS.map(([label, id]) => {
               const active = isHome && current === id;
               const className = `${sectionLinkClass} ${
