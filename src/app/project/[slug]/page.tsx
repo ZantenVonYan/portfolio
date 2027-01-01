@@ -69,8 +69,8 @@ export default async function CaseStudyPage({
       <Nav />
 
       <main id="main">
-      <header className="case-header pb-16 px-6 sm:px-12">
-        <div className="max-w-4xl mx-auto">
+      <header className="case-header pb-16 px-6">
+        <div className="max-w-5xl mx-auto">
           <p
             className="font-display text-[#c9a84c] tracking-widest mb-4"
             style={{ fontSize: "17px", letterSpacing: "0.14em" }}
@@ -189,13 +189,13 @@ export default async function CaseStudyPage({
             </ul>
           </nav>
 
-          <OrnamentalDivider />
+          <OrnamentalDivider className="w-full md:max-w-[265px]" />
         </div>
       </header>
 
       {project.caseStudyImages[0] && (
-        <div className="border-b border-[#3a3020] bg-[#0a0907]">
-          <div className="max-w-6xl mx-auto px-6 sm:px-12 py-12">
+        <div className="border-b border-[#3a3020] bg-[#0a0907] px-6">
+          <div className="max-w-5xl mx-auto py-12">
             <div className="relative overflow-hidden border border-[#3a3020]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -220,7 +220,8 @@ export default async function CaseStudyPage({
         </div>
       )}
 
-      <div className="max-w-4xl mx-auto px-6 sm:px-12 py-20 space-y-20">
+      <div className="px-6 py-20">
+      <div className="max-w-5xl mx-auto space-y-20">
         <section id="challenge" className="anchor-target focus:outline-none">
           <h2
             className="font-display text-[#e8dcc8] font-semibold"
@@ -529,12 +530,13 @@ export default async function CaseStudyPage({
           </>
         )}
       </div>
+      </div>
 
       <div
-        className="border-t border-[#3a3020] py-16 px-6 sm:px-12"
+        className="border-t border-[#3a3020] py-16 px-6"
         style={{ background: "#12100d" }}
       >
-        <div className="max-w-4xl mx-auto flex flex-col items-stretch gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="max-w-5xl mx-auto flex flex-col items-stretch gap-6 sm:flex-row sm:items-center sm:justify-between">
           {prev ? (
             <Link
               href={`/project/${prev.slug}`}
@@ -563,7 +565,7 @@ export default async function CaseStudyPage({
           )}
 
           <WorkHashLink
-            className="font-display text-[#d4c4a8] border border-[#867e72] px-5 py-2 self-center hover:text-[#c9a84c] hover:border-[#c9a84c] transition-all duration-300"
+            className="font-display text-[#d4c4a8] border border-[#867e72] px-5 py-2 self-start sm:self-center hover:text-[#c9a84c] hover:border-[#c9a84c] transition-all duration-300"
             style={{ fontSize: "13px", letterSpacing: "0.14em" }}
           >
             ALL PROJECTS
@@ -572,7 +574,7 @@ export default async function CaseStudyPage({
           {next ? (
             <Link
               href={`/project/${next.slug}`}
-              className="group flex min-w-0 items-center justify-end gap-3 text-right hover:opacity-80 transition-opacity"
+              className="group flex min-w-0 items-center justify-start gap-3 text-left hover:opacity-80 transition-opacity sm:justify-end sm:text-right"
             >
               <div className="min-w-0">
                 <p

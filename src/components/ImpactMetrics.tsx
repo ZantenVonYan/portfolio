@@ -34,7 +34,7 @@ export default function ImpactMetrics({
       className={`grid ${columnClass(metrics.length)} gap-px border border-[#3a3020] bg-[#3a3020] m-0 p-0 list-none`}
     >
       {metrics.map((metric) => (
-        <li key={`${metric.value}-${metric.label}`} className="bg-[#1a1712] px-6 py-8 text-center">
+        <li key={`${metric.value}-${metric.label}`} className="bg-[#1a1712] px-6 py-8 text-left">
           <p
             className="font-display text-[#c9a84c] font-semibold leading-none mb-3"
             style={{ fontSize: valueSize(metric.value) }}
@@ -49,14 +49,14 @@ export default function ImpactMetrics({
           </p>
           {metric.description ? (
             <p
-              className="font-body text-[#b8a488] mt-3 max-w-xs mx-auto"
+              className="font-body text-[#b8a488] mt-3 max-w-xs"
               style={{ fontSize: "17px", lineHeight: "1.6" }}
             >
               {metric.description}
             </p>
           ) : null}
           {metric.links && metric.links.length > 0 ? (
-            <p className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <p className="mt-3 flex flex-wrap justify-start gap-x-4 gap-y-1">
               {metric.links.map((link) => (
                 <a
                   key={link.href}

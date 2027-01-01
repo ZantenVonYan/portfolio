@@ -117,7 +117,7 @@ export default function CaseStudyVisualSection({
                 photos={beat.figures}
               />
             ) : beat.layout === "responsive-pair" ? (
-              <div className="flex flex-col items-center gap-4 lg:flex-row lg:items-start">
+              <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-start">
                 {beat.figures[0] ? (
                   <div className="w-full min-w-0 lg:flex-1">
                     <CaseStudyFigure {...beat.figures[0]} contain />

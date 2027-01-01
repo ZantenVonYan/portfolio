@@ -84,7 +84,7 @@ export default function HomePage() {
       <Nav />
 
       <main id="main">
-      <header className="home-hero relative min-h-screen flex flex-col items-center justify-center px-6 pb-24 overflow-hidden">
+      <header className="home-hero relative min-h-screen flex flex-col justify-center px-6 pb-24 overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
           style={{
@@ -92,8 +92,8 @@ export default function HomePage() {
           }}
         />
 
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="animate-in mb-6 flex justify-center text-[#c9a84c]" style={{ opacity: 0.85 }}>
+        <div className="relative w-full max-w-5xl mx-auto text-left">
+          <div className="animate-in mb-6 flex justify-start text-[#c9a84c]" style={{ opacity: 0.85 }}>
             <PotionIcon size={64} />
           </div>
 
@@ -112,7 +112,7 @@ export default function HomePage() {
             <span className="block text-[#c9a84c]">Rajković</span>
           </h1>
 
-          <OrnamentalDivider className="animate-in animate-delay-2" />
+          <OrnamentalDivider className="animate-in animate-delay-2 w-full md:max-w-[265px]" />
 
           <p
             className="font-body text-[#d4c4a8] mt-7 mb-4 animate-in animate-delay-3"
@@ -129,7 +129,7 @@ export default function HomePage() {
               fontSize: "clamp(17px, 1.9vw, 19px)",
               lineHeight: "1.7",
               maxWidth: "560px",
-              margin: "0 auto 40px",
+              margin: "0 0 40px",
             }}
           >
             I help product teams, especially in B2B SaaS and enterprise, turn complex workflows
@@ -137,7 +137,7 @@ export default function HomePage() {
             hands-on delivery, fitted from discovery through implementation.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in animate-delay-4">
+          <div className="flex flex-col sm:flex-row items-start justify-start gap-4 animate-in animate-delay-4">
             <SmoothScrollLink href="#work" className={primaryCta} style={ctaStyle}>
               EXPLORE WORK
               <span className="cta-nudge cta-nudge-down" aria-hidden="true">↓</span>
@@ -149,8 +149,9 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section id="work" className="max-w-6xl mx-auto px-6 py-24 anchor-target">
-        <div className="text-center mb-16">
+      <section id="work" className="px-6 py-24 anchor-target">
+        <div className="max-w-5xl mx-auto">
+        <div className="text-left mb-16">
           <h2
             className="font-display text-[#e8dcc8] font-semibold"
             style={{ fontSize: "clamp(22px, 3.5vw, 38px)" }}
@@ -163,9 +164,9 @@ export default function HomePage() {
           >
             Selected work
           </p>
-          <OrnamentalDivider />
+          <OrnamentalDivider className="w-full md:max-w-[265px]" />
           <p
-            className="font-body text-[#d4c4a8] mt-4 max-w-xl mx-auto"
+            className="font-body text-[#d4c4a8] mt-4 max-w-xl"
             style={{ fontSize: "18px", lineHeight: "1.7" }}
           >
             Featured case studies, the Product Catalog summary, and earlier projects. Both sides of
@@ -271,7 +272,7 @@ export default function HomePage() {
             >
               Foundational projects
             </p>
-            <OrnamentalDivider />
+            <OrnamentalDivider className="w-full md:max-w-[265px]" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -280,11 +281,12 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       <section id="impact" className="border-t border-[#3a3020] py-20 px-6 anchor-target">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-left mb-12">
             <h2
               className="font-display text-[#e8dcc8] font-semibold"
               style={{ fontSize: "clamp(22px, 3.5vw, 38px)" }}
@@ -297,9 +299,9 @@ export default function HomePage() {
             >
               Contributions at a glance
             </p>
-            <OrnamentalDivider />
+            <OrnamentalDivider className="w-full md:max-w-[265px]" />
             <p
-              className="font-body text-[#d4c4a8] mt-4 max-w-xl mx-auto"
+              className="font-body text-[#d4c4a8] mt-4 max-w-xl"
               style={{ fontSize: "18px", lineHeight: "1.7" }}
             >
               Scope of product ownership, client collaboration, mentorship, and practice leadership.
@@ -315,7 +317,7 @@ export default function HomePage() {
         style={{ background: "#12100d" }}
       >
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-left mb-16">
             <h2
               className="font-display text-[#e8dcc8] font-semibold"
               style={{ fontSize: "clamp(22px, 3.5vw, 38px)" }}
@@ -328,9 +330,9 @@ export default function HomePage() {
             >
               Design leadership and team enablement
             </p>
-            <OrnamentalDivider />
+            <OrnamentalDivider className="w-full md:max-w-[265px]" />
             <p
-              className="font-body text-[#d4c4a8] mt-4 max-w-xl mx-auto"
+              className="font-body text-[#d4c4a8] mt-4 max-w-xl"
               style={{ fontSize: "18px", lineHeight: "1.7" }}
             >
               Clarity over complexity. Collaboration over silos. Quality through consistency.
@@ -361,10 +363,10 @@ export default function HomePage() {
             ))}
           </div>
 
-          <p className="text-center mt-12">
+          <p className="text-left mt-12">
             <Link
               href="/project/ux-practice-framework"
-              className="link-nudge inline-flex max-w-full flex-wrap items-center justify-center gap-2 text-center font-display text-[#c9a84c] hover:text-[#e8c97a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c97a]"
+              className="link-nudge inline-flex max-w-full flex-wrap items-center justify-start gap-2 text-left font-display text-[#c9a84c] hover:text-[#e8c97a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c97a]"
               style={{ fontSize: "13px", letterSpacing: "0.14em" }}
             >
               VIEW THE UX PRACTICE FRAMEWORK CASE STUDY
@@ -373,7 +375,7 @@ export default function HomePage() {
           </p>
 
           <p
-            className="font-body text-[#e8c97a] text-center max-w-2xl mx-auto mt-12"
+            className="font-body text-[#e8c97a] text-left max-w-2xl mt-12"
             style={{ fontSize: "17px", lineHeight: "1.7" }}
           >
             Great design leadership isn&apos;t about having all the answers. It&apos;s about creating
@@ -384,8 +386,8 @@ export default function HomePage() {
       </section>
 
       <section id="illustration" className="border-t border-[#3a3020] py-24 px-6 anchor-target">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-left mb-16">
             <h2
               className="font-display text-[#e8dcc8] font-semibold"
               style={{ fontSize: "clamp(22px, 3.5vw, 38px)" }}
@@ -398,9 +400,9 @@ export default function HomePage() {
             >
               Craft beyond the screen
             </p>
-            <OrnamentalDivider />
+            <OrnamentalDivider className="w-full md:max-w-[265px]" />
             <p
-              className="font-body text-[#d4c4a8] mt-4 max-w-xl mx-auto"
+              className="font-body text-[#d4c4a8] mt-4 max-w-xl"
               style={{ fontSize: "18px", lineHeight: "1.7" }}
             >
               Selected personal illustrations — fantasy, character design, and narrative work that
@@ -523,8 +525,8 @@ export default function HomePage() {
       </section>
 
       <section id="contact" className="border-t border-[#3a3020] py-24 px-6 anchor-target">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="mb-6 flex justify-center text-[#c9a84c]" style={{ opacity: 0.85 }}>
+        <div className="max-w-5xl mx-auto text-left">
+          <div className="mb-6 flex justify-start text-[#c9a84c]" style={{ opacity: 0.85 }}>
             <PotionIcon size={52} />
           </div>
           <h2
@@ -536,9 +538,9 @@ export default function HomePage() {
           <p className="font-display text-[#c9a84c] mb-4" style={{ fontSize: "18px", letterSpacing: "0.08em" }}>
             Begin a collaboration
           </p>
-          <OrnamentalDivider />
+          <OrnamentalDivider className="w-full md:max-w-[265px]" />
           <p
-            className="font-body text-[#d4c4a8] mt-6 mb-6"
+            className="font-body text-[#d4c4a8] mt-6 mb-6 max-w-2xl"
             style={{ fontSize: "18px", lineHeight: "1.7" }}
           >
             Better products start at the bench: clear thinking, then careful making. I&apos;m open to
@@ -555,7 +557,7 @@ export default function HomePage() {
               vanna.ana@hotmail.com
             </a>
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-start justify-start gap-4">
             <a href="mailto:vanna.ana@hotmail.com" className={primaryCta} style={ctaStyle}>
               SEND AN EMAIL
             </a>
@@ -576,7 +578,7 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-[#3a3020] py-6 px-6" style={{ background: "#0a0907" }}>
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <p className="font-display text-[#8a7a65]" style={{ fontSize: "13px", letterSpacing: "0.14em" }}>
             © 2026 ANA MANGOTIĆ RAJKOVIĆ
           </p>
